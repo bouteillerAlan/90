@@ -211,3 +211,8 @@ button.darkRed {
 @media (width < 1200px) {
   .show-xl { display: none !important; }
 }
+
+/* content */
+#intro {
+  margin-bottom: 2rem;
+}

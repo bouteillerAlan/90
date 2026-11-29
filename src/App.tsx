@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import ProgressBar from "./components/progressBar"
 import Menu from "./components/menu";
 import Header from "./components/header";
+import StackCards from "./components/stackCards";
+import Intro from "./components/intro";
 
 function App() {
   const [spyStep, setSpyStep] = useState<number>(0);
@@ -47,6 +49,8 @@ function App() {
       <div className="container">
         <Menu/>
         <Header/>
+        <Intro/>
+        <StackCards/>
       </div>
     </div>
   )
