@@ -5,7 +5,7 @@ export default function StackCards() {
     <div>
       <h2>Poke around</h2>
       <div className="card-stack">
-        {[1,2,3,4].map((e) => (
+        {[1,2,3,4].map(() => (
           <Card>
             <h3>Projects</h3>
             <p>o</p>

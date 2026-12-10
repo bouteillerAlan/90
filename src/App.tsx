@@ -1,9 +1,16 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useState } from "react";
 import ProgressBar from "./components/progressBar"
 import Menu from "./components/menu";
 import Header from "./components/header";
-import StackCards from "./components/stackCards";
 import Intro from "./components/intro";
+import Separator from "./components/separator";
+import GarageScene from "./components/garage/garageScene";
+import Project from "./components/project";
+import Blog from "./components/blog";
+import Releases from "./components/releases";
+import History from "./components/history";
+import Footer from "./components/footer";
+import Contact from "./components/contact";
 
 function App() {
   const [spyStep, setSpyStep] = useState<number>(0);
@@ -35,7 +42,17 @@ function App() {
         <Menu/>
         <Header/>
         <Intro/>
-        <StackCards/>
+        <Separator/>
+        <div className="garage">
+          <GarageScene/>
+        </div>
+        <Project/>
+        <Blog/>
+        <Releases/>
+        <History/>
+        <Contact/>
+        <Separator/>
+        <Footer/>
       </div>
     </div>
   )

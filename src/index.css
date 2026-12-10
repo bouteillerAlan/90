@@ -12,13 +12,17 @@
   --background: #fff;
 
   --elem-background: var(--peach);
+  --terminal-muted: var(--text);
+  --terminal-link: var(--red);
+  --terminal-owner: var(--text);
+  --terminal-permissions: var(--red);
 
   --border: var(--dark-red);
   --shadow: var(--dark-red);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
   color-scheme: light;
   font-synthesis: none;
@@ -36,6 +40,9 @@
   --border: var(--peach);
   --shadow: var(--red);
   --elem-background: #211811;
+  --terminal-link: var(--orange);
+  --terminal-owner: var(--yellow);
+  --terminal-permissions: var(--peach);
   color-scheme: dark;
 }
 
@@ -213,10 +220,151 @@ button.darkRed {
 }
 
 /* content */
-#intro {
-  margin-bottom: 2rem;
+#intro, #project, #blog, #releases, #history, #contact, #footer {
+  margin-bottom: 3rem;
 }
 
+#footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.title-head {
+  color: var(--terminal-link);
+}
+
+.title-tail {
+  color: var(--text);
+}
+
+/* terminal command output */
+.terminal-output {
+  margin: 0.75rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.terminal-scroll {
+  overflow-x: auto;
+}
+
+.terminal-files {
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.terminal-files th,
+.terminal-files td {
+  padding: 0.15rem 1.5rem 0.15rem 0;
+  text-align: left;
+}
+
+.terminal-files th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.terminal-files th:nth-child(2),
+.terminal-files td:nth-child(2) {
+  text-align: right;
+}
+
+.terminal-muted {
+  color: var(--terminal-muted);
+}
+
+.terminal-date {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.3em;
+  cursor: help;
+}
+
+.terminal-owner {
+  color: var(--terminal-owner);
+}
+
+.terminal-permissions {
+  color: var(--terminal-permissions);
+}
+
+.terminal-link {
+  color: var(--terminal-link);
+  text-decoration: none;
+}
+
+.terminal-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.terminal-link:focus-visible,
+.terminal-scroll:focus-visible {
+  outline: 2px solid var(--terminal-link);
+  outline-offset: 3px;
+}
+
+.terminal-history {
+  padding: 0;
+  list-style: none;
+}
+
+.terminal-history li {
+  display: grid;
+  grid-template-columns: 9ch 21ch minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.15rem;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 768px) {
+  .terminal-history li {
+    grid-template-columns: 9ch minmax(0, 1fr);
+    gap: 0 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .terminal-history .terminal-muted {
+    grid-column: 2;
+  }
+}
+
+.terminal-log {
+  padding: 0;
+  list-style: none;
+}
+
+.terminal-log li {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.15rem;
+}
+
+.terminal-log .terminal-link {
+  overflow-wrap: anywhere;
+}
+
+@media (width < 576px) {
+  .terminal-log li {
+    grid-template-columns: max-content 1fr;
+    gap: 0 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .terminal-log .terminal-link {
+    grid-column: 1 / -1;
+  }
+}
+
+/* the garage scene fills this box */
+.garage {
+  height: clamp(440px, 72vh, 720px);
+  margin: 2rem 0;
+}
+
+/* card stack */
 .card-stack {
   display: flex;
 }

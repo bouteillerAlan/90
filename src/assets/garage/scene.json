@@ -1,0 +1,862 @@
+{
+  "$comment": "Garage scene. 1 unit = 1 voxel (about 3.5 cm), x and y on the floor, z up. Every position is in voxels.",
+  "models": [
+    {
+      "name": "floor",
+      "file": "models/floor.vox",
+      "position": [0, 0, -10],
+      "stage": 0
+    },
+    {
+      "name": "rug",
+      "file": "models/rug.vox",
+      "position": [36, 122, 0],
+      "stage": 0
+    },
+    {
+      "name": "rubber-mat",
+      "file": "models/rubber-mat.vox",
+      "position": [92, 58, 1],
+      "stage": 0
+    },
+    {
+      "name": "walls",
+      "file": "models/walls.vox",
+      "position": [0, 2, 2],
+      "stage": 1
+    },
+    {
+      "name": "post-its",
+      "file": "models/post-its.vox",
+      "position": [2, 34, 34],
+      "stage": 1
+    },
+    {
+      "name": "tool-wall",
+      "file": "models/tool-wall.vox",
+      "position": [86, 2, 30],
+      "stage": 1
+    },
+    {
+      "name": "garage-door-frame",
+      "file": "models/garage-door-frame.vox",
+      "position": [144, 2, 2],
+      "stage": 1
+    },
+    {
+      "name": "garage-door",
+      "file": "models/garage-door.vox",
+      "position": [146, 2, 2],
+      "stage": 1,
+      "dynamic": true
+    },
+    {
+      "name": "garage-door-window",
+      "file": "models/garage-door-window.vox",
+      "position": [148, 2, 44],
+      "stage": 1,
+      "dynamic": true,
+      "effect": {
+        "type": "window"
+      }
+    },
+    {
+      "name": "fairy-lights",
+      "file": "models/fairy-lights.vox",
+      "position": [4, 4, 72],
+      "stage": 1
+    },
+    {
+      "name": "fairy-lights-fairy",
+      "file": "models/fairy-lights-fairy.vox",
+      "position": [4, 4, 72],
+      "stage": 1,
+      "effect": {
+        "type": "fairy"
+      }
+    },
+    {
+      "name": "desk",
+      "file": "models/desk.vox",
+      "position": [4, 4, 2],
+      "stage": 2
+    },
+    {
+      "name": "skirting-cable",
+      "file": "models/skirting-cable.vox",
+      "position": [4, 4, 2],
+      "stage": 6
+    },
+    {
+      "name": "pc-tower",
+      "file": "models/pc-tower.vox",
+      "position": [6, 36, 2],
+      "stage": 3
+    },
+    {
+      "name": "pc-tower-fan",
+      "file": "models/pc-tower-fan.vox",
+      "position": [6, 36, 6],
+      "stage": 3,
+      "effect": {
+        "type": "fan"
+      }
+    },
+    {
+      "name": "pc-tower-led",
+      "file": "models/pc-tower-led.vox",
+      "position": [16, 42, 16],
+      "stage": 3,
+      "effect": {
+        "type": "led"
+      }
+    },
+    {
+      "name": "monitor-main",
+      "file": "models/monitor-main.vox",
+      "position": [22, 6, 24],
+      "stage": 3
+    },
+    {
+      "name": "keyboard-mouse",
+      "file": "models/keyboard-mouse.vox",
+      "position": [25, 12, 24],
+      "stage": 3
+    },
+    {
+      "name": "monitor-main-screen",
+      "file": "models/monitor-main-screen.vox",
+      "position": [24, 8, 30],
+      "stage": 3,
+      "effect": {
+        "type": "code",
+        "seed": 1,
+        "columns": "x"
+      }
+    },
+    {
+      "name": "monitor-vertical",
+      "file": "models/monitor-vertical.vox",
+      "position": [6, 14, 24],
+      "stage": 3
+    },
+    {
+      "name": "monitor-vertical-screen",
+      "file": "models/monitor-vertical-screen.vox",
+      "position": [8, 16, 30],
+      "stage": 3,
+      "effect": {
+        "type": "code",
+        "seed": 2,
+        "columns": "-y"
+      }
+    },
+    {
+      "name": "desk-lamp",
+      "file": "models/desk-lamp.vox",
+      "position": [50, 4, 24],
+      "stage": 3
+    },
+    {
+      "name": "desk-lamp-bulb",
+      "file": "models/desk-lamp-bulb.vox",
+      "position": [52, 14, 40],
+      "stage": 3,
+      "effect": {
+        "type": "bulb"
+      }
+    },
+    {
+      "name": "mug",
+      "file": "models/mug.vox",
+      "position": [13, 32, 24],
+      "stage": 3
+    },
+    {
+      "name": "desk-plant",
+      "file": "models/desk-plant.vox",
+      "position": [4, 44, 24],
+      "stage": 3
+    },
+    {
+      "name": "printer",
+      "file": "models/printer.vox",
+      "position": [6, 50, 24],
+      "stage": 3
+    },
+    {
+      "name": "nas",
+      "file": "models/nas.vox",
+      "position": [6, 38, 24],
+      "stage": 3
+    },
+    {
+      "name": "nas-led",
+      "file": "models/nas-led.vox",
+      "position": [10, 40, 26],
+      "stage": 3,
+      "effect": {
+        "type": "led"
+      }
+    },
+    {
+      "name": "headphones",
+      "file": "models/headphones.vox",
+      "position": [14, 38, 24],
+      "stage": 3
+    },
+    {
+      "name": "neon-a2n-neon",
+      "file": "models/neon-a2n-neon.vox",
+      "position": [10, 4, 52],
+      "stage": 3,
+      "effect": {
+        "type": "neon"
+      }
+    },
+    {
+      "name": "office-chair",
+      "file": "models/office-chair.vox",
+      "position": [32, 24, 2],
+      "stage": 3
+    },
+    {
+      "name": "office-chair-seat",
+      "file": "models/office-chair-seat.vox",
+      "position": [30, 24, 12],
+      "stage": 3,
+      "dynamic": true
+    },
+    {
+      "name": "bookcases",
+      "file": "models/bookcases.vox",
+      "position": [4, 72, 2],
+      "stage": 2
+    },
+    {
+      "name": "couch",
+      "file": "models/couch.vox",
+      "position": [4, 122, 2],
+      "stage": 2
+    },
+    {
+      "name": "guitar",
+      "file": "models/guitar.vox",
+      "position": [6, 112, 2],
+      "stage": 4
+    },
+    {
+      "name": "album-frames",
+      "file": "models/album-frames.vox",
+      "position": [4, 126, 38],
+      "stage": 2
+    },
+    {
+      "name": "speakers",
+      "file": "models/speakers.vox",
+      "position": [4, 156, 2],
+      "stage": 2
+    },
+    {
+      "name": "big-plant",
+      "file": "models/big-plant.vox",
+      "position": [14, 184, 2],
+      "stage": 4
+    },
+    {
+      "name": "vinyl-cabinet",
+      "file": "models/vinyl-cabinet.vox",
+      "position": [4, 164, 2],
+      "stage": 2
+    },
+    {
+      "name": "turntable",
+      "file": "models/turntable.vox",
+      "position": [6, 166, 22],
+      "stage": 4
+    },
+    {
+      "name": "turntable-platter",
+      "file": "models/turntable-platter.vox",
+      "position": [6, 166, 26],
+      "stage": 4,
+      "effect": {
+        "type": "platter",
+        "center": [5, 5]
+      }
+    },
+    {
+      "name": "amplifier",
+      "file": "models/amplifier.vox",
+      "position": [6, 178, 22],
+      "stage": 4
+    },
+    {
+      "name": "amplifier-vu",
+      "file": "models/amplifier-vu.vox",
+      "position": [16, 178, 24],
+      "stage": 4,
+      "effect": {
+        "type": "vu"
+      }
+    },
+    {
+      "name": "vinyl-crate",
+      "file": "models/vinyl-crate.vox",
+      "position": [68, 158, 2],
+      "stage": 4
+    },
+    {
+      "name": "coffee-table",
+      "file": "models/coffee-table.vox",
+      "position": [44, 132, 2],
+      "stage": 4
+    },
+    {
+      "name": "floor-lamp",
+      "file": "models/floor-lamp.vox",
+      "position": [26, 140, 2],
+      "stage": 4
+    },
+    {
+      "name": "floor-lamp-bulb",
+      "file": "models/floor-lamp-bulb.vox",
+      "position": [28, 142, 42],
+      "stage": 4,
+      "effect": {
+        "type": "bulb"
+      }
+    },
+    {
+      "name": "tool-wall-frame",
+      "file": "models/tool-wall-frame.vox",
+      "position": [84, 4, 28],
+      "stage": 2
+    },
+    {
+      "name": "wall-tools",
+      "file": "models/wall-tools.vox",
+      "position": [84, 4, 34],
+      "stage": 6
+    },
+    {
+      "name": "workbench",
+      "file": "models/workbench.vox",
+      "position": [82, 4, 2],
+      "stage": 2
+    },
+    {
+      "name": "helmet",
+      "file": "models/helmet.vox",
+      "position": [86, 6, 24],
+      "stage": 6
+    },
+    {
+      "name": "bench-grinder",
+      "file": "models/bench-grinder.vox",
+      "position": [106, 8, 24],
+      "stage": 6
+    },
+    {
+      "name": "shop-light",
+      "file": "models/shop-light.vox",
+      "position": [84, 8, 70],
+      "stage": 6
+    },
+    {
+      "name": "shop-light-tube",
+      "file": "models/shop-light-tube.vox",
+      "position": [86, 10, 70],
+      "stage": 6,
+      "effect": {
+        "type": "tube"
+      }
+    },
+    {
+      "name": "tool-chest",
+      "file": "models/tool-chest.vox",
+      "position": [122, 4, 2],
+      "stage": 2
+    },
+    {
+      "name": "motorcycle",
+      "file": "models/motorcycle.vox",
+      "position": [102, 64, 2],
+      "stage": 5,
+      "dynamic": true
+    },
+    {
+      "name": "toolbox",
+      "file": "models/toolbox.vox",
+      "position": [104, 118, 2],
+      "stage": 5
+    },
+    {
+      "name": "boots",
+      "file": "models/boots.vox",
+      "position": [120, 120, 2],
+      "stage": 5
+    },
+    {
+      "name": "tyres",
+      "file": "models/tyres.vox",
+      "position": [175, 139, 2],
+      "stage": 6
+    },
+    {
+      "name": "oil-drum",
+      "file": "models/oil-drum.vox",
+      "position": [179, 163, 2],
+      "stage": 6
+    },
+    {
+      "name": "jerrycan-red",
+      "file": "models/jerrycan-red.vox",
+      "position": [168, 162, 2],
+      "stage": 6
+    },
+    {
+      "name": "jerrycan-green",
+      "file": "models/jerrycan-green.vox",
+      "position": [162, 162, 2],
+      "stage": 6
+    },
+    {
+      "name": "fridge",
+      "file": "models/fridge.vox",
+      "position": [182, 178, 2],
+      "stage": 6
+    },
+    {
+      "name": "fridge-door",
+      "file": "models/fridge-door.vox",
+      "position": [182, 188, 4],
+      "stage": 6,
+      "dynamic": true
+    },
+    {
+      "name": "stool",
+      "file": "models/stool.vox",
+      "position": [116, 138, 2],
+      "stage": 6
+    },
+    {
+      "name": "dakar-poster",
+      "file": "models/dakar-poster.vox",
+      "position": [120, 4, 46],
+      "stage": 2
+    },
+    {
+      "name": "wall-clock",
+      "file": "models/wall-clock.vox",
+      "position": [66, 4, 54],
+      "stage": 2
+    },
+    {
+      "name": "wall-shelves",
+      "file": "models/wall-shelves.vox",
+      "position": [58, 4, 40],
+      "stage": 2
+    },
+    {
+      "name": "trash-can",
+      "file": "models/trash-can.vox",
+      "position": [72, 20, 2],
+      "stage": 6
+    },
+    {
+      "name": "trash-can-lid",
+      "file": "models/trash-can-lid.vox",
+      "position": [72, 20, 16],
+      "stage": 6,
+      "dynamic": true
+    },
+    {
+      "name": "cork-board",
+      "file": "models/cork-board.vox",
+      "position": [4, 40, 48],
+      "stage": 2
+    },
+    {
+      "name": "coat-stand",
+      "file": "models/coat-stand.vox",
+      "position": [136, 168, 2],
+      "stage": 5
+    },
+    {
+      "name": "compressor",
+      "file": "models/compressor.vox",
+      "position": [150, 176, 2],
+      "stage": 6
+    },
+    {
+      "name": "barbell",
+      "file": "models/barbell.vox",
+      "position": [64, 174, 2],
+      "stage": 6
+    },
+    {
+      "name": "light-switch",
+      "file": "models/light-switch.vox",
+      "position": [139, 4, 31],
+      "stage": 1
+    }
+  ],
+  "props": [
+    {
+      "name": "fedora",
+      "file": "models/fedora.vox",
+      "position": [185, 191, 2],
+      "stage": 6,
+      "lightAt": [190, 195, 4]
+    },
+    {
+      "name": "printed-tugboat",
+      "file": "models/printed-tugboat.vox",
+      "position": [8, 53, 28],
+      "stage": 3
+    },
+    {
+      "name": "print-head",
+      "file": "models/print-head.vox",
+      "position": [0, 0, 0],
+      "stage": 3,
+      "lightAt": [11, 55, 34]
+    },
+    {
+      "name": "print-nozzle",
+      "file": "models/print-nozzle.vox",
+      "position": [0, 0, 0],
+      "stage": 3,
+      "lightAt": [11, 55, 33]
+    },
+    {
+      "name": "printer-led",
+      "file": "models/printer-led.vox",
+      "position": [0, 0, 0],
+      "stage": 3,
+      "emissive": true
+    },
+    {
+      "name": "trash-creature",
+      "file": "models/trash-creature.vox",
+      "position": [71, 21, 6],
+      "stage": 6,
+      "emissive": true,
+      "tint": 0.9
+    },
+    {
+      "name": "street",
+      "file": "models/street.vox",
+      "position": [68, -66, -4],
+      "stage": 1,
+      "lighting": "street"
+    }
+  ],
+  "lighting": {
+    "day": {
+      "ambient": [0.12, 0.11, 0.12],
+      "heightWeight": 1.4,
+      "lights": [
+        {
+          "position": [52, 16, 36],
+          "color": [1, 0.8, 0.5],
+          "intensity": 1.1,
+          "falloff": 0.003
+        },
+        {
+          "position": [36, 14, 38],
+          "color": [0.5, 0.6, 1],
+          "intensity": 0.8,
+          "falloff": 0.00375
+        },
+        {
+          "position": [14, 22, 40],
+          "color": [0.5, 0.6, 1],
+          "intensity": 0.6,
+          "falloff": 0.005
+        },
+        {
+          "position": [32, 8, 62],
+          "color": [1, 0.45, 0.12],
+          "intensity": 1.1,
+          "falloff": 0.00125
+        },
+        {
+          "position": [20, 42, 10],
+          "color": [0.7, 0.4, 1],
+          "intensity": 0.4,
+          "falloff": 0.0075
+        },
+        {
+          "position": [100, 14, 66],
+          "color": [0.9, 0.95, 1],
+          "intensity": 1.4,
+          "falloff": 0.00125
+        },
+        {
+          "position": [28, 142, 40],
+          "color": [1, 0.78, 0.48],
+          "intensity": 1.4,
+          "falloff": 0.00175
+        },
+        {
+          "position": [20, 180, 26],
+          "color": [1, 0.7, 0.4],
+          "intensity": 0.4,
+          "falloff": 0.0075
+        },
+        {
+          "position": [170, 8, 46],
+          "color": [0.4, 0.5, 0.9],
+          "intensity": 0.6,
+          "falloff": 0.001
+        },
+        {
+          "position": [100, 100, 68],
+          "color": [1, 0.7, 0.42],
+          "intensity": 0.55,
+          "falloff": 0.00015
+        },
+        {
+          "position": [168, 84, 38],
+          "color": [1, 0.95, 0.8],
+          "intensity": 0.5,
+          "falloff": 0.005
+        },
+        {
+          "position": [140, 108, 60],
+          "color": [1, 0.92, 0.78],
+          "intensity": 1.3,
+          "falloff": 0.00075
+        },
+        {
+          "position": [160, 168, 52],
+          "color": [1, 0.8, 0.55],
+          "intensity": 0.6,
+          "falloff": 0.001
+        }
+      ]
+    },
+    "night": {
+      "ambient": [0.055, 0.05, 0.065],
+      "heightWeight": 1.4,
+      "lights": [
+        {
+          "position": [36, 14, 38],
+          "color": [0.5, 0.6, 1],
+          "intensity": 0.8,
+          "falloff": 0.00375
+        },
+        {
+          "position": [14, 22, 40],
+          "color": [0.5, 0.6, 1],
+          "intensity": 0.6,
+          "falloff": 0.005
+        },
+        {
+          "position": [32, 8, 62],
+          "color": [1, 0.45, 0.12],
+          "intensity": 1.1,
+          "falloff": 0.00125
+        },
+        {
+          "position": [20, 42, 10],
+          "color": [0.7, 0.4, 1],
+          "intensity": 0.4,
+          "falloff": 0.0075
+        },
+        {
+          "position": [170, 8, 46],
+          "color": [0.4, 0.5, 0.9],
+          "intensity": 0.6,
+          "falloff": 0.001
+        },
+        {
+          "position": [100, 6, 74],
+          "color": [1, 0.72, 0.45],
+          "intensity": 0.22,
+          "falloff": 0.0005
+        },
+        {
+          "position": [6, 100, 74],
+          "color": [1, 0.72, 0.45],
+          "intensity": 0.22,
+          "falloff": 0.0005
+        }
+      ]
+    },
+    "street": {
+      "ambient": [0.2, 0.23, 0.38],
+      "heightWeight": 1,
+      "lights": [
+        {
+          "position": [109.5, -16.5, 130.5],
+          "color": [1, 0.74, 0.46],
+          "intensity": 1.6,
+          "falloff": 0.00012
+        },
+        {
+          "position": [171.5, 6.5, 24.5],
+          "color": [1, 0.78, 0.55],
+          "intensity": 0.8,
+          "falloff": 0.0016
+        }
+      ]
+    }
+  },
+  "glows": [
+    {
+      "position": [52, 14, 38],
+      "radius": 24,
+      "color": [255, 200, 130],
+      "alpha": 0.16,
+      "flicker": "steady",
+      "stage": 3,
+      "switchable": true
+    },
+    {
+      "position": [35, 10, 38],
+      "radius": 28,
+      "color": [120, 150, 255],
+      "alpha": 0.12,
+      "flicker": "flame",
+      "stage": 3
+    },
+    {
+      "position": [10, 22, 40],
+      "radius": 20,
+      "color": [120, 150, 255],
+      "alpha": 0.1,
+      "flicker": "flame",
+      "stage": 3
+    },
+    {
+      "position": [32, 6, 62],
+      "radius": 44,
+      "color": [255, 110, 30],
+      "alpha": 0.2,
+      "flicker": "neon",
+      "stage": 3
+    },
+    {
+      "position": [16, 41, 11],
+      "radius": 12,
+      "color": [180, 90, 255],
+      "alpha": 0.14,
+      "flicker": "steady",
+      "stage": 3
+    },
+    {
+      "position": [100, 10, 70],
+      "radius": 48,
+      "color": [220, 235, 255],
+      "alpha": 0.12,
+      "flicker": "tube",
+      "stage": 6,
+      "switchable": true
+    },
+    {
+      "position": [28, 142, 42],
+      "radius": 40,
+      "color": [255, 200, 130],
+      "alpha": 0.2,
+      "flicker": "steady",
+      "stage": 4,
+      "switchable": true
+    },
+    {
+      "position": [170, 4, 46],
+      "radius": 40,
+      "color": [110, 140, 255],
+      "alpha": 0.07,
+      "flicker": "steady",
+      "stage": 1
+    },
+    {
+      "position": [165.2, 80, 38],
+      "radius": 14,
+      "color": [255, 240, 200],
+      "alpha": 0.22,
+      "flicker": "steady",
+      "stage": 5
+    },
+    {
+      "position": [103.2, 80, 29],
+      "radius": 10,
+      "color": [255, 60, 40],
+      "alpha": 0.3,
+      "flicker": "steady",
+      "stage": 5
+    }
+  ],
+  "ambience": {
+    "steam": {
+      "position": [14, 33, 28]
+    },
+    "dust": {
+      "count": 160,
+      "min": [6, 6, 8],
+      "max": [194, 194, 68]
+    }
+  },
+  "interactions": {
+    "lightSwitch": {
+      "hitBox": [138, 143, 3, 7, 30, 37]
+    },
+    "garageDoor": {
+      "models": ["garage-door", "garage-door-window"],
+      "opening": [146, 196, 2, 62],
+      "wallY": 4,
+      "topZ": 61,
+      "travel": 58
+    },
+    "motorcycle": {
+      "model": "motorcycle",
+      "pivot": [143, 80, 2],
+      "leanDegrees": -4,
+      "exhaust": [100, 85.5, 24],
+      "headlight": [166, 80, 37],
+      "tailLight": [103.5, 83, 28]
+    },
+    "officeChair": {
+      "model": "office-chair-seat",
+      "axis": [37, 29],
+      "hitBox": [29, 45, 22, 39, 12, 34]
+    },
+    "fridge": {
+      "door": "fridge-door",
+      "hinge": [182, 190],
+      "hitBox": [182, 196, 178, 190, 2, 30],
+      "inside": {
+        "center": [189, 188.06, 17],
+        "size": [13, 24]
+      },
+      "glow": [189, 193, 17],
+      "hat": {
+        "model": "fedora",
+        "from": [189, 186, 16],
+        "to": [190, 195, 2]
+      }
+    },
+    "printer": {
+      "print": "printed-tugboat",
+      "head": "print-head",
+      "nozzle": "print-nozzle",
+      "led": "printer-led",
+      "durationMs": 180000,
+      "park": [11.5, 55.5, 34],
+      "ledPosition": [13, 61.9, 24.1],
+      "ledGlow": [15.5, 64.4, 26.6],
+      "hitBox": [5, 19, 49, 63, 23, 44],
+      "bubble": [11.5, 55.5, 44]
+    },
+    "trashCan": {
+      "lid": "trash-can-lid",
+      "creature": "trash-creature",
+      "anchor": [75.5, 23.5, 9],
+      "hitRadius": 8,
+      "rimZ": 16
+    }
+  }
+}
