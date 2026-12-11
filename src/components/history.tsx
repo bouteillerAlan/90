@@ -5,7 +5,7 @@ const releases = [
     status: "WEB",
     name: "The colored one",
     description: "I wanted a colored and 'happy' one",
-    link: "https://alanbouteiller.pm/"
+    link: "https://v5.alanbouteiller.pm/"
   },
   {
     status: "AWARDED",
