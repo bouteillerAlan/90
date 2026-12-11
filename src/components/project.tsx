@@ -34,12 +34,20 @@ const projects = [
     desc: "nvim, gtklock, omz personal theme and animation"
   },
   {
+    name: "postier",
+    stars: 6,
+    date: "1998-03-20",
+    event: "Daniel Stenberg releases the first version of curl, a command-line tool for transferring data with URLs.",
+    link: "https://postier.a2n.dev/",
+    desc: "no bloat http client"
+  },
+  {
     name: "tape",
     stars: 6,
     date: "1969-10-29",
     event: "The first ARPANET message is sent between UCLA and the Stanford Research Institute.",
-    link: "https://github.com/results-may-vary-org/tape",
-    desc: "just take note, encrypted if needed"
+    link: "https://tape.a2n.dev/",
+    desc: "just note, encrypted if needed"
   },
   {
     name: "ttydal",
