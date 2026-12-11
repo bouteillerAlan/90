@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
-import { eColors } from "../types/enums";
-import Button from "./button";
 
 /**
  * Render navigation and the persistent theme toggle
  * @returns The menu elements
  */
 export default function Menu() {
-  const [isDark, setIsDark] = useState(() => {
+  const [isDark] = useState(() => {
     try {
       const theme = localStorage.getItem("theme");
       if (theme === "dark" || theme === "light") return theme === "dark";
@@ -27,27 +25,27 @@ export default function Menu() {
     }
   }, [isDark]);
 
-  const menuLinks = [
-    { name: "Home", color: eColors.ORANGE, action: "" },
-    { name: "Blog", color: eColors.YELLOW, action: "" },
-    { name: "About", color: eColors.PEACH, action: "" },
-  ];
+  // const menuLinks = [
+  //   { name: "Home", color: eColors.ORANGE, action: "" },
+  //   { name: "Blog", color: eColors.YELLOW, action: "" },
+  //   { name: "About", color: eColors.PEACH, action: "" },
+  // ];
 
   /**
    * Render the logo with additional CSS classes
    * @param classname - Additional CSS classes for the logo
    * @returns The logo element
    */
-  const logo = (classname: string) => {
-    return (
-      <p className={`jb logo ${classname}`}>
-        a2n
-        <span className={`f${eColors.YELLOW}`}>
-          _
-        </span>
-      </p>
-    )
-  }
+  // const logo = (classname: string) => {
+  //   return (
+  //     <p className={`jb logo ${classname}`}>
+  //       a2n
+  //       <span className={`f${eColors.YELLOW}`}>
+  //         _
+  //       </span>
+  //     </p>
+  //   )
+  // }
 
   return (
     <>
