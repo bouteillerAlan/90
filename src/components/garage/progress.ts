@@ -24,7 +24,7 @@ const STORAGE_KEY = 'garage-progress';
 export function createProgress(): GarageProgress {
   return {
     shortcutsDismissed: false,
-    discoveriesOpen: true,
+    discoveriesOpen: false,
     found: {
       fridge: false, printer: false, trashCan: false, officeChair: false,
       motorcycle: false, garageDoor: false, lightSwitch: false,
@@ -42,7 +42,7 @@ export function readProgress(): GarageProgress {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
     if (!saved || typeof saved !== 'object') return progress;
     progress.shortcutsDismissed = saved.shortcutsDismissed === true;
-    progress.discoveriesOpen = saved.discoveriesOpen !== false;
+    progress.discoveriesOpen = saved.discoveriesOpen === true;
     for (const key of Object.keys(EASTER_EGGS) as EasterEgg[]) {
       const count = saved.counts?.[key];
       // Preserve discoveries saved by the previous counter format
