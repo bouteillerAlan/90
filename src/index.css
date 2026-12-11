@@ -281,9 +281,15 @@ section a {
   margin-bottom: 3rem;
 }
 
-#footer {
-  display: flex;
-  justify-content: space-between;
+@media (width > 699px) {
+  #footer {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+#footer > :nth-child(2) { /* wrap the gpg */
+  word-wrap: break-word;
 }
 
 .title-head {

@@ -12,9 +12,9 @@ export default function Menu() {
       const theme = localStorage.getItem("theme");
       if (theme === "dark" || theme === "light") return theme === "dark";
     } catch {
-      // Use the system preference when storage is unavailable
+      // Use dark mode by default when storage is unavailable
     }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return true;
   });
 
   useEffect(() => {
@@ -51,31 +51,31 @@ export default function Menu() {
 
   return (
     <>
-      <div className="menu hide-xs hide-s">
-        <div className="menu-left">
-          {logo("hide-xs hide-s")}
-          {menuLinks.map((link) => (
-            <Button className="jb" text={link.name} color={link.color} key={link.name}/>
-          ))}
-        </div>
-        <div className="menu-right">
-          <Button
-            className={`jb f${isDark ? eColors.PEACH : eColors.DRED}`}
-            text={isDark ? "☀ Light" : "☾ Dark"}
-            color={isDark ? eColors.DRED : eColors.PEACH}
-            onClick={() => setIsDark((current) => !current)}
-          />
-        </div>
-      </div>
-      <div>
-        {logo("hide-m hide-l hide-xl")}
-        <Button
-          className={`hide-m hide-l hide-xl jb f${isDark ? eColors.PEACH : eColors.DRED}`}
-          text={isDark ? "☀ Light" : "☾ Dark"}
-          color={isDark ? eColors.DRED : eColors.PEACH}
-          onClick={() => setIsDark((current) => !current)}
-        />
-      </div>
+      {/* <div className="menu hide-xs hide-s"> */}
+      {/*   <div className="menu-left"> */}
+      {/*     {logo("hide-xs hide-s")} */}
+      {/*     {menuLinks.map((link) => ( */}
+      {/*       <Button className="jb" text={link.name} color={link.color} key={link.name}/> */}
+      {/*     ))} */}
+      {/*   </div> */}
+      {/*   <div className="menu-right"> */}
+      {/*     <Button */}
+      {/*       className={`jb f${isDark ? eColors.PEACH : eColors.DRED}`} */}
+      {/*       text={isDark ? "☀ Light" : "☾ Dark"} */}
+      {/*       color={isDark ? eColors.DRED : eColors.PEACH} */}
+      {/*       onClick={() => setIsDark((current) => !current)} */}
+      {/*     /> */}
+      {/*   </div> */}
+      {/* </div> */}
+      {/* <div> */}
+      {/*   {logo("hide-m hide-l hide-xl")} */}
+      {/*   <Button */}
+      {/*     className={`hide-m hide-l hide-xl jb f${isDark ? eColors.PEACH : eColors.DRED}`} */}
+      {/*     text={isDark ? "☀ Light" : "☾ Dark"} */}
+      {/*     color={isDark ? eColors.DRED : eColors.PEACH} */}
+      {/*     onClick={() => setIsDark((current) => !current)} */}
+      {/*   /> */}
+      {/* </div> */}
     </>
   )
 }
