@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type JSX, type MouseEvent } from 'react';
 import { CURSORS } from './cursors';
 import { GarageEngine, type CursorKind } from './engine';
 import type { ScreenPoint } from './types';
+import GarageOverlay from './garageOverlay';
+import EggConfetti from './eggConfetti';
+import { createProgress, readProgress, saveProgress, type EasterEgg } from './progress';
 
 type tGarageScene = {
   className?: string;
@@ -31,9 +34,29 @@ function GarageScene(props: tGarageScene): JSX.Element {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<GarageEngine | null>(null);
   const [cursor, setCursor] = useState<CursorKind>('open');
+  const [progress, setProgress] = useState(readProgress);
+  const foundRef = useRef(progress.found);
+  const [showers, setShowers] = useState<EasterEgg[]>([]);
+  const [activations, setActivations] = useState<Partial<Record<EasterEgg, number>>>({});
 
   useEffect(() => {
-    const engine = new GarageEngine(canvasRef.current!, setCursor);
+    saveProgress(progress);
+  }, [progress]);
+
+  useEffect(() => {
+    const engine = new GarageEngine(canvasRef.current!, setCursor, (egg) => {
+      if (!foundRef.current[egg]) {
+        foundRef.current = { ...foundRef.current, [egg]: true };
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setShowers((current) => [...current, egg]);
+        }
+      }
+      setActivations((current) => ({ ...current, [egg]: (current[egg] ?? 0) + 1 }));
+      setProgress((current) => current.found[egg] ? current : {
+        ...current,
+        found: { ...current.found, [egg]: true },
+      });
+    });
     engineRef.current = engine;
     // React wheel listeners are passive, and ctrl + scroll must not zoom the page
     const root = rootRef.current!;
@@ -51,6 +74,7 @@ function GarageScene(props: tGarageScene): JSX.Element {
   }, []);
 
   return (
+    <>
     <div
       ref={rootRef}
       className={props.className}
@@ -70,7 +94,29 @@ function GarageScene(props: tGarageScene): JSX.Element {
         aria-label={LABEL}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }}
       />
+      {showers.map((egg) => (
+        <EggConfetti
+          key={egg}
+          onComplete={() => setShowers((current) => current.filter((entry) => entry !== egg))}
+        />
+      ))}
     </div>
+    <GarageOverlay
+      progress={progress}
+      activations={activations}
+      onReset={() => {
+        const initialProgress = createProgress();
+        foundRef.current = initialProgress.found;
+        setProgress(initialProgress);
+        setActivations({});
+        setShowers([]);
+      }}
+      onDismiss={() => setProgress((current) => ({ ...current, shortcutsDismissed: true }))}
+      onToggleDiscoveries={() => setProgress((current) => ({
+        ...current, discoveriesOpen: !current.discoveriesOpen,
+      }))}
+    />
+    </>
   );
 }
 

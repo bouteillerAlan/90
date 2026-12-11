@@ -2,11 +2,29 @@ import { useEffect, useState } from "react";
 import { eColors } from "../types/enums";
 import Button from "./button";
 
+/**
+ * Render navigation and the persistent theme toggle
+ * @returns The menu elements
+ */
 export default function Menu() {
-  const [isDark, setIsDark] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark" || theme === "light") return theme === "dark";
+    } catch {
+      // Use the system preference when storage is unavailable
+    }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
 
   useEffect(() => {
-    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    const theme = isDark ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Keep the toggle working when storage is unavailable
+    }
   }, [isDark]);
 
   const menuLinks = [

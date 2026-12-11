@@ -14,11 +14,11 @@ import { createBakedMesh, refreshColors, type BakedMesh, type SharedUniforms } f
 import { IsoView } from './view';
 import { animateFaces, bakeWorld, type BakedWorld } from './world';
 import type { ScreenPoint } from './types';
+import type { EasterEgg } from './progress';
 
 /** Cursor the scene wants: open hand, closed hand while dragging, pointing hand over something clickable */
 export type CursorKind = 'open' | 'grab' | 'point';
 
-const BACKGROUND = '#15100d';
 /** Last loading stage: everything is on screen */
 const LAST_STAGE = 6;
 /** Milliseconds between two loading stages */
@@ -94,8 +94,14 @@ export class GarageEngine {
    * Start loading the garage and drawing on a canvas
    * @param canvas Visible canvas, sized by CSS
    * @param onCursor Called when the cursor should change
+   * @param onDiscover Called when an Easter-egg interaction runs
+   * @returns The scene engine
    */
-  constructor(private readonly canvas: HTMLCanvasElement, private readonly onCursor: (cursor: CursorKind) => void) {
+  constructor(
+    private readonly canvas: HTMLCanvasElement,
+    private readonly onCursor: (cursor: CursorKind) => void,
+    private readonly onDiscover: (egg: EasterEgg) => void,
+  ) {
     this.ctx = canvas.getContext('2d')!;
     this.scanlines = createScanlines(this.ctx);
     this.camera.matrixAutoUpdate = false;
@@ -284,8 +290,7 @@ export class GarageEngine {
     ctx.imageSmoothingEnabled = false;
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    ctx.fillStyle = BACKGROUND;
-    ctx.fillRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
 
     this.view.update(width, height, this.mouse, now, t);
     if (this.bake) this.stepBake();
@@ -319,7 +324,11 @@ export class GarageEngine {
       this.interactions.fridge.drawFront(ctx, frame);
     }
 
+    // Keep the finish on the scene so the CSS background stays untouched
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-atop';
     drawScreenFinish(ctx, width, height, this.scanlines);
+    ctx.restore();
     const i = this.interactions;
     const bubble = i ? i.trashCan.bubble(frame) ?? i.printer.bubble(frame) : null;
     if (bubble) drawBubble(ctx, bubble);
@@ -359,7 +368,12 @@ export class GarageEngine {
     for (const interaction of this.ordered) {
       const hit = interaction.hit?.(m, this.frame) ?? null;
       if (hit === 'none') return null;
-      if (hit) return hit;
+      if (hit) return () => {
+        hit();
+        const egg = (Object.keys(this.interactions!) as EasterEgg[])
+          .find((key) => this.interactions![key] === interaction);
+        if (egg) this.onDiscover(egg);
+      };
     }
     return null;
   }

@@ -1,6 +1,17 @@
 :root {
   --baseH: 100px;
 
+  --cursor-open: url('./assets/garage/cursors/open.svg') 12 12, default;
+  --cursor-grab: url('./assets/garage/cursors/grab.svg') 12 12, grabbing;
+  --cursor-point: url('./assets/garage/cursors/point.svg') 8 2, pointer;
+  --cursor-help: url('./assets/garage/cursors/help.svg') 12 12, help;
+  --cursor-text: url('./assets/garage/cursors/text.svg') 12 12, text;
+
+  --section-text: var(--dark-red);
+  --section-link: var(--orange);
+  --section-owner: var(--yellow);
+  --section-permissions: var(--peach);
+
   --red: #d70000;
   --orange: #ff5f00;
   --yellow: #ffaf00;
@@ -43,12 +54,43 @@
   --terminal-link: var(--orange);
   --terminal-owner: var(--yellow);
   --terminal-permissions: var(--peach);
+  --section-text: var(--peach);
+  --section-link: var(--orange);
+  --section-owner: var(--yellow);
+  --section-permissions: var(--peach);
   color-scheme: dark;
+}
+
+/* Shared pixel cursors; interactive controls override selectable text */
+body {
+  cursor: var(--cursor-open);
+}
+
+body:active {
+  cursor: var(--cursor-grab);
+}
+
+:where(p, h1, h2, h3, h4, h5, h6, li, dt, dd, td, th, pre, code, label, input, textarea, [contenteditable="true"]) {
+  cursor: var(--cursor-text);
+}
+
+:where(a, button, summary, select, [role="button"], input[type="button"], input[type="submit"],
+  input[type="checkbox"], input[type="radio"]) {
+  cursor: var(--cursor-point);
+}
+
+:where(abbr[title], [aria-describedby]) {
+  cursor: var(--cursor-help);
+}
+
+:where(a, button, summary, select, [role="button"], input[type="button"], input[type="submit"],
+  input[type="checkbox"], input[type="radio"]):active {
+  cursor: var(--cursor-grab);
 }
 
 /* main container */
 .container {
-  padding-top: 20px; /* same has the overall progress bar */
+  padding-top: 10px; /* same has the overall progress bar */
   margin: 0 auto;
   width: 90%;
 }
@@ -118,9 +160,10 @@ button {
 button:hover {
   transform: translate(-1px, -1px);
   box-shadow: 4px 4px 0 var(--shadow);
-  cursor: pointer;
+  cursor: var(--cursor-point);
 }
 button:active {
+  cursor: var(--cursor-grab);
   transform: translate(3px, 3px);
   box-shadow: 0 var(--shadow);
 }
@@ -151,7 +194,7 @@ button.darkRed {
 /* progress */
 .pb {
   background: var(--gradient);
-  height: 20px;
+  height: 10px;
   width: 200px;
   display: flex;
 }
@@ -219,6 +262,20 @@ button.darkRed {
   .show-xl { display: none !important; }
 }
 
+/* Main section text follows the theme; accent colors stay consistent */
+section {
+  --text: var(--section-text);
+  --terminal-muted: var(--section-text);
+  --terminal-link: var(--section-link);
+  --terminal-owner: var(--section-owner);
+  --terminal-permissions: var(--section-permissions);
+  color: var(--text);
+}
+
+section a {
+  color: var(--terminal-link);
+}
+
 /* content */
 #intro, #project, #blog, #releases, #history, #contact, #footer {
   margin-bottom: 3rem;
@@ -278,7 +335,7 @@ button.darkRed {
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-underline-offset: 0.3em;
-  cursor: help;
+  cursor: var(--cursor-help);
 }
 
 .terminal-owner {
@@ -360,8 +417,268 @@ button.darkRed {
 
 /* the garage scene fills this box */
 .garage {
+  position: relative;
+  z-index: 0;
+  background: var(--background);
   height: clamp(440px, 72vh, 720px);
   margin: 2rem 0;
+}
+
+.egg-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.egg-confetti img {
+  position: absolute;
+  top: -40px;
+  height: auto;
+  max-width: none;
+  image-rendering: pixelated;
+  animation: egg-rain 3s linear both;
+}
+
+@keyframes egg-rain {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translate(calc(-50% + var(--egg-drift)), calc(100dvh + 80px)) rotate(var(--egg-spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-confetti img {
+    visibility: hidden;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Scene overlays stay below the page progress bar and do not capture canvas clicks */
+.garage-overlay {
+  position: absolute;
+  inset: 0.75rem 0.75rem auto;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 0.75rem;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--peach);
+}
+
+.garage-shortcuts,
+.garage-discoveries {
+  pointer-events: auto;
+  background: #211811;
+  border: 1px solid var(--peach);
+  box-shadow: 3px 3px 0 #16100c;
+}
+
+.garage-shortcuts {
+  position: relative;
+  grid-column: 2;
+  padding: 0.5rem 2.75rem 0.5rem 0.75rem;
+  background: rgb(33 24 17 / 55%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.garage-panel-heading {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  color: var(--orange);
+}
+
+.garage-panel-heading button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.12rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--peach);
+  font: inherit;
+  line-height: 1;
+}
+
+.garage-panel-heading button svg {
+  width: 1em;
+  height: 1em;
+}
+
+.garage-panel-heading button:hover,
+.garage-panel-heading button:active {
+  transform: none;
+  box-shadow: none;
+  color: var(--red);
+}
+
+.garage-shortcuts dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.garage-shortcuts dt {
+  color: var(--yellow);
+}
+
+.garage-discoveries {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.garage-discoveries table {
+  border-collapse: separate;
+  padding: 0.35rem 0.5rem;
+}
+
+/* Keep the table's intrinsic width when collapsed without leaving empty space */
+.garage-discoveries table[hidden] {
+  display: block;
+  height: 0;
+  padding-block: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.garage-discoveries-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--orange);
+  font: inherit;
+}
+
+.garage-discoveries-reset {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--orange);
+  text-align: left;
+  font: inherit;
+}
+
+.garage-discoveries-toggle:hover,
+.garage-discoveries-toggle:active,
+.garage-discoveries-reset:hover,
+.garage-discoveries-reset:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.garage-discoveries svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.garage-discoveries-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.garage-discovery-celebration {
+  background-image: linear-gradient(90deg, var(--peach), var(--yellow), var(--orange), var(--red), var(--peach));
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: garage-discovery-sweep 700ms linear 3;
+}
+
+@keyframes garage-discovery-sweep {
+  from { background-position: 200% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garage-discovery-celebration {
+    animation: none;
+    background: none;
+    color: var(--yellow);
+  }
+}
+
+.garage-discoveries th,
+.garage-discoveries td {
+  vertical-align: middle;
+}
+
+.garage-discoveries td > span,
+.garage-discoveries td > svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  line-height: 1rem;
+  text-align: center;
+}
+
+.garage-discoveries th {
+  text-align: left;
+  padding-right: 1rem;
+}
+
+.garage-discoveries td {
+  text-align: right;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.garage-table-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (width < 768px) {
+  .garage-overlay {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: 0.6rem;
+  }
+
+  .garage-shortcuts {
+    grid-column: 1;
+  }
+
+  .garage-shortcuts dl > div {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .garage-discoveries {
+    grid-column: 2;
+  }
 }
 
 /* card stack */

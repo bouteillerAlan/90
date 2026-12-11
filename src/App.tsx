@@ -36,7 +36,7 @@ function App() {
     <div>
       <ProgressBar
         step={spyStep}
-        style={{ width: "100%", top: 0, position: "fixed" }}
+        style={{ width: "100%", top: 0, position: "fixed", zIndex: 10 }}
       />
       <div className="container">
         <Menu/>
