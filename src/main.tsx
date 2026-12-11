@@ -4,6 +4,9 @@ import './reset.css';
 import './index.css';
 import './font.css';
 import App from './App.tsx';
+import { randomizeFavicon } from './tools/favicon';
+
+randomizeFavicon();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
